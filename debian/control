@@ -1,0 +1,23 @@
+Source: steam-setup
+Section: games
+Priority: optional
+Maintainer: Vítězslav Dvořák <info@vitexsoftware.cz>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/Vitexus/steam-setup
+Vcs-Git: https://github.com/Vitexus/steam-setup.git
+Vcs-Browser: https://github.com/Vitexus/steam-setup
+
+Package: steam-setup
+Architecture: all
+Depends: ${misc:Depends}, ca-certificates, pkexec | policykit-1
+Enhances: steam-session
+Description: install Valve's Steam client from the official repository
+ This package configures Valve's apt repository and signing key and provides
+ the steam-setup command, which enables the i386 architecture and installs
+ the steam-launcher package.
+ .
+ Steam itself is not contained in this package. It is downloaded from Valve
+ and updated by apt directly from Valve's servers. Its use is subject to the
+ Steam Subscriber Agreement.

@@ -1,0 +1,4 @@
+# Installer for a game platform; it ships no game binary itself.
+steam-setup: package-section-games-but-contains-no-game
+# pkexec comes from the pkexec | policykit-1 dependency.
+steam-setup: desktop-command-not-in-package pkexec *

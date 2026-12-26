@@ -1,0 +1,64 @@
+#!/bin/sh
+# Install Valve's Steam launcher from the official Valve repository.
+set -e
+
+usage() {
+    cat <<USAGE
+Usage: steam-setup [-y] [--pause] [-h]
+
+Enable the i386 architecture and install steam-launcher from Valve's
+apt repository. Must be run as root.
+
+  -y, --yes   do not ask apt for confirmation
+  --pause     wait for Enter before exiting (used by the menu entry)
+  -h, --help  show this help
+USAGE
+}
+
+yes=
+pause=
+for arg in "$@"; do
+    case "$arg" in
+        -y|--yes) yes=-y ;;
+        --pause) pause=1 ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "steam-setup: unknown option: $arg" >&2; usage >&2; exit 2 ;;
+    esac
+done
+
+finish() {
+    status=$?
+    if [ -n "$pause" ]; then
+        printf '\nPress Enter to close this window.'
+        read -r _ || true
+    fi
+    exit "$status"
+}
+trap finish EXIT
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "steam-setup: must be run as root, try: sudo steam-setup" >&2
+    exit 1
+fi
+
+arch=$(dpkg --print-architecture)
+if [ "$arch" != amd64 ]; then
+    echo "steam-setup: Steam is only available for amd64, this system is $arch" >&2
+    exit 1
+fi
+
+# These conflict with each other, so never swap one for another silently.
+for pkg in steam-launcher steam-installer steam; do
+    if dpkg-query -W -f='${db:Status-Status}\n' "$pkg" 2>/dev/null | grep -qx installed; then
+        echo "Steam is already installed (package $pkg). Start it with: steam"
+        exit 0
+    fi
+done
+
+dpkg --add-architecture i386
+/usr/share/steam-setup/configure-repo
+apt-get update
+# shellcheck disable=SC2086
+apt-get install $yes --install-recommends steam-launcher
+
+echo "Done. Start Steam from the application menu or run: steam"

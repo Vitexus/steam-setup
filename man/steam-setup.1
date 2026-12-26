@@ -1,0 +1,31 @@
+.TH STEAM-SETUP 1 "2026-12-26" "steam-setup" "User Commands"
+.SH NAME
+steam-setup \- install Valve's Steam client from the official repository
+.SH SYNOPSIS
+.B steam-setup
+.RB [ \-y ]
+.RB [ \-\-pause ]
+.RB [ \-h ]
+.SH DESCRIPTION
+Enables the i386 architecture, makes sure Valve's apt repository and signing
+key are configured and installs
+.B steam-launcher
+with its recommended 32-bit libraries. Nothing is changed if Steam is already
+installed. Must be run as root.
+.SH OPTIONS
+.TP
+.BR \-y ", " \-\-yes
+Do not ask apt for confirmation.
+.TP
+.B \-\-pause
+Wait for Enter before exiting. Used by the application menu entry.
+.TP
+.BR \-h ", " \-\-help
+Show a short help text.
+.SH FILES
+.TP
+.I /etc/apt/sources.list.d/steam-stable.list
+Valve's apt source, added only if the repository is not configured yet.
+.TP
+.I /usr/share/keyrings/steam.gpg
+Valve's repository signing key.

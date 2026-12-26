@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Install Steam
+Name[cs]=Nainstalovat Steam
+Comment=Install the Steam client from Valve's repository
+Comment[cs]=Nainstaluje klienta Steam z repozitáře Valve
+Exec=pkexec /usr/bin/steam-setup --pause
+Icon=steam-setup
+Terminal=true
+Categories=Game;
+Keywords=steam;games;valve;hry;

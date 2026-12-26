@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+STATE=/var/lib/steam-setup
+
+case "$1" in
+    remove|purge)
+        # Once steam-launcher is (or was) installed, these files belong to it.
+        status=$(dpkg-query -W -f='${db:Status-Status}' steam-launcher 2>/dev/null || true)
+        if [ -z "$status" ] || [ "$status" = not-installed ]; then
+            [ ! -e "$STATE/created-list" ] || rm -f /etc/apt/sources.list.d/steam-stable.list
+            [ ! -e "$STATE/created-key" ] || rm -f /usr/share/keyrings/steam.gpg
+        fi
+        rm -rf "$STATE"
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

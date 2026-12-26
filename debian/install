@@ -1,0 +1,7 @@
+bin/steam-setup usr/bin
+lib/configure-repo usr/share/steam-setup
+data/steam.gpg usr/share/steam-setup
+data/steam-stable.list usr/share/steam-setup
+desktop/com.vitexsoftware.steam-setup.desktop usr/share/applications
+desktop/com.vitexsoftware.steam-setup.metainfo.xml usr/share/metainfo
+desktop/steam-setup.svg usr/share/icons/hicolor/scalable/apps

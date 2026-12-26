@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.vitexsoftware.steam-setup</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Steam Setup</name>
+  <summary>Install the Steam client from Valve's repository</summary>
+  <summary xml:lang="cs">Instalace klienta Steam z repozitáře Valve</summary>
+  <description>
+    <p>Configures Valve's apt repository and installs the Steam launcher, including
+    the 32-bit libraries it needs. Steam is then updated directly from Valve.</p>
+    <p xml:lang="cs">Nastaví apt repozitář Valve a nainstaluje spouštěč Steam včetně
+    potřebných 32bitových knihoven. Aktualizace pak chodí přímo od Valve.</p>
+  </description>
+  <developer id="com.vitexsoftware">
+    <name>VitexSoftware</name>
+  </developer>
+  <launchable type="desktop-id">com.vitexsoftware.steam-setup.desktop</launchable>
+  <url type="homepage">https://github.com/Vitexus/steam-setup</url>
+  <url type="bugtracker">https://github.com/Vitexus/steam-setup/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-26"/>
+  </releases>
+</component>

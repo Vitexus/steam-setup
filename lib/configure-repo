@@ -1,0 +1,54 @@
+#!/bin/sh
+# Make sure Valve's apt source and signing key are present.
+# Shared by the postinst and steam-setup; safe to run repeatedly.
+set -e
+
+SHARE=/usr/share/steam-setup
+STATE=/var/lib/steam-setup
+KEY=/usr/share/keyrings/steam.gpg
+LIST=/etc/apt/sources.list.d/steam-stable.list
+
+# Is Valve's repository already configured, in either apt format?
+source_present() {
+    for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list; do
+        [ -f "$f" ] || continue
+        grep -Eq '^[[:space:]]*deb(-src)?[[:space:]].*repo\.steampowered\.com/steam' "$f" && return 0
+    done
+    for f in /etc/apt/sources.list.d/*.sources; do
+        [ -f "$f" ] || continue
+        grep -Eq '^URIs:.*repo\.steampowered\.com/steam' "$f" && return 0
+    done
+    return 1
+}
+
+# Does any configured source expect the key at Valve's usual path?
+key_referenced() {
+    for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+        [ -f "$f" ] || continue
+        grep -Eiq "^[^#]*signed-by(=|:[[:space:]]*)$KEY" "$f" && return 0
+    done
+    return 1
+}
+
+launcher_installed() {
+    dpkg-query -W -f='${db:Status-Status}\n' steam-launcher 2>/dev/null | grep -qx installed
+}
+
+mkdir -p "$STATE"
+
+# Never add a second entry: conflicting Signed-By values break apt.
+# An existing LIST file, even with everything commented out, is left alone.
+if ! source_present && [ ! -e "$LIST" ]; then
+    install -m 0644 "$SHARE/steam-stable.list" "$LIST"
+    touch "$STATE/created-list"
+fi
+
+if [ ! -e "$KEY" ]; then
+    if key_referenced; then
+        install -D -m 0644 "$SHARE/steam.gpg" "$KEY"
+        touch "$STATE/created-key"
+    fi
+elif [ -e "$STATE/created-key" ] && ! launcher_installed; then
+    # Refresh a key we installed ourselves, e.g. after a key rotation.
+    install -m 0644 "$SHARE/steam.gpg" "$KEY"
+fi
