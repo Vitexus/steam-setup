@@ -152,7 +152,7 @@ def localBuildTree(String root, String gitUrl, String gitCommit, String buildId,
             # Local clone hardlinks objects into $LB_TREE (mounted into Docker).
             # --shared only writes alternates to the bare mirror, which is NOT
             # mounted into the build container and breaks git inside it.
-            flock "$lock" git clone --no-checkout "$LB_MIRROR" "$LB_TREE"
+            flock "$lock" git clone --no-hardlinks --no-checkout "$LB_MIRROR" "$LB_TREE"
             git -C "$LB_TREE" checkout --detach -f "$LB_SHA"
         '''
     }
